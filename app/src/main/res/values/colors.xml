@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Must match LightBackground in ui/theme/Color.kt - this is only used
+         for the pre-Compose window background so launch doesn't flash white. -->
+    <color name="warm_background">#FAF6EF</color>
+</resources>

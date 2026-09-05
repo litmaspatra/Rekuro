@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!--
+       Recuro's database contains only the user's own tracker data (no account/auth
+       tokens), so it's safe to include in Android's auto backup.
+    -->
+    <include domain="database" path="." />
+</full-backup-content>

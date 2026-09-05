@@ -1,0 +1,27 @@
+# Android Studio and Gradle
+*.iml
+.gradle/
+.idea/
+local.properties
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated packages and crash logs
+*.apk
+*.aab
+hs_err_pid*.log
+replay_pid*.log
+
+# Signing secrets
+keystore.properties
+*.jks
+*.keystore
+
+# Generated Room schemas
+app/schemas/
+
+# OS metadata
+.DS_Store
+Thumbs.db

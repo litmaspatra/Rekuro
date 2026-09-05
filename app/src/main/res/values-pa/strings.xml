@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">ਵਾਪਸ</string>
+    <string name="home_settings">ਸੈਟਿੰਗਾਂ</string>
+    <string name="home_archived">ਪੁਰਾਲੇਖ</string>
+    <string name="home_no_trackers_title">ਹਾਲੇ ਕੋਈ ਟਰੈਕਰ ਨਹੀਂ</string>
+    <string name="home_no_trackers_subtitle">ਹੇਠਾਂ ਆਪਣਾ ਪਹਿਲਾ ਟਰੈਕਰ ਬਣਾਓ, ਜਾਂ ਬੈਕਅੱਪ ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ।</string>
+    <string name="home_create_tracker">ਟਰੈਕਰ ਬਣਾਓ</string>
+    <string name="home_import_backup">ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ</string>
+    <string name="home_stats">ਅੰਕੜੇ</string>
+    <string name="home_search">ਖੋਜ</string>
+    <string name="home_manage">ਪ੍ਰਬੰਧ ਕਰੋ</string>
+    <string name="home_received">ਪ੍ਰਾਪਤ</string>
+    <string name="home_skipped">ਛੱਡਿਆ</string>
+    <string name="home_amount">ਰਕਮ</string>
+
+    <string name="settings_appearance">ਦਿੱਖ</string>
+    <string name="settings_theme">ਥੀਮ</string>
+    <string name="theme_follow_system">ਸਿਸਟਮ ਅਨੁਸਾਰ</string>
+    <string name="theme_light">ਲਾਈਟ</string>
+    <string name="theme_dark">ਡਾਰਕ</string>
+    <string name="settings_accent_color">ਐਕਸੈਂਟ ਰੰਗ</string>
+    <string name="settings_accent_desc">ਇਹ ਐਪ ਦੇ ਬਟਨਾਂ ਅਤੇ ਹਾਈਲਾਈਟਸ ਨੂੰ ਰੰਗ ਦਿੰਦਾ ਹੈ। ਹਰ ਟਰੈਕਰ ਦਾ ਆਪਣਾ ਕੈਲੰਡਰ ਰੰਗ \'ਪ੍ਰਬੰਧ ਕਰੋ\' ਵਿੱਚ ਵੱਖਰੇ ਤੌਰ \'ਤੇ ਚੁਣਿਆ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="settings_apply_color">ਰੰਗ ਲਾਗੂ ਕਰੋ</string>
+    <string name="settings_background_color">ਬੈਕਗ੍ਰਾਊਂਡ ਰੰਗ</string>
+    <string name="settings_use_custom_background">ਕਸਟਮ ਬੈਕਗ੍ਰਾਊਂਡ ਰੰਗ ਵਰਤੋ</string>
+    <string name="settings_hex_hint">Hex, e.g. #FAF6EF</string>
+    <string name="settings_apply_background">ਬੈਕਗ੍ਰਾਊਂਡ ਲਾਗੂ ਕਰੋ</string>
+    <string name="settings_backup">ਬੈਕਅੱਪ</string>
+    <string name="settings_export_backup">ਬੈਕਅੱਪ ਐਕਸਪੋਰਟ ਕਰੋ</string>
+    <string name="settings_save_backup_chooser">ਬੈਕਅੱਪ ਸੰਭਾਲੋ</string>
+    <string name="settings_import_backup">ਬੈਕਅੱਪ ਆਯਾਤ ਕਰੋ</string>
+    <string name="settings_import_failed">ਆਯਾਤ ਅਸਫਲ ਰਿਹਾ।</string>
+    <string name="settings_import_success">%1$d ਟਰੈਕਰ ਆਯਾਤ ਕੀਤੇ ਗਏ।</string>
+    <string name="settings_language">ਭਾਸ਼ਾ</string>
+    <string name="settings_custom_accent_hint">ਕਸਟਮ ਬਟਨ ਰੰਗ (#RRGGBB)</string>
+    <string name="settings_background_desc">ਇਹ ਸਵਿੱਚ ਸਿਰਫ਼ ਪਿਛੋਕੜ ਬਦਲਦਾ ਹੈ। Recuro ਦਾ ਮੂਲ ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਪਿਛੋਕੜ ਵਰਤਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</string>
+    <string name="settings_data_retention">ਡਾਟਾ ਸੰਭਾਲ</string>
+    <string name="settings_pick_color">ਰੰਗ ਚੁਣੋ</string>
+    <string name="action_cancel">ਰੱਦ ਕਰੋ</string>
+    <string name="settings_restart_title">ਭਾਸ਼ਾ ਲਾਗੂ ਕਰੋ</string>
+    <string name="settings_language_restart_message">%1$s ਹੁਣੇ ਲਾਗੂ ਕਰੋ, ਜਾਂ ਐਪ ਦੇ ਅਗਲੇ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਵਰਤੋ।</string>
+    <string name="settings_restart_now">ਲਾਗੂ ਕਰੋ</string>
+    <string name="settings_later">ਬਾਅਦ ਵਿੱਚ (ਰੀਸਟਾਰਟ)</string>
+    <string name="settings_data_retention_desc">Recuro ਸਿਰਫ਼ ਪਿਛਲੇ 6 ਮਹੀਨਿਆਂ ਦਾ ਡਾਟਾ ਰੱਖਦਾ ਹੈ।</string>
+    <string name="settings_about">ਐਪ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਬਾਰੇ</string>
+    <string name="about_title">Recuro ਬਾਰੇ</string>
+    <string name="about_version">ਵਰਜਨ %1$s</string>
+    <string name="about_privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
+    <string name="about_privacy_unavailable">ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>
+    <string name="home_payment_prompt">%2$s ਲਈ ₹%1$d ਦਾ ਭੁਗਤਾਨ ਕੀਤਾ?</string>
+    <string name="home_mark_paid">ਭੁਗਤਾਨ ਹੋਇਆ</string>
+
+    <string name="month_january">ਜਨਵਰੀ</string>
+    <string name="month_february">ਫ਼ਰਵਰੀ</string>
+    <string name="month_march">ਮਾਰਚ</string>
+    <string name="month_april">ਅਪ੍ਰੈਲ</string>
+    <string name="month_may">ਮਈ</string>
+    <string name="month_june">ਜੂਨ</string>
+    <string name="month_july">ਜੁਲਾਈ</string>
+    <string name="month_august">ਅਗਸਤ</string>
+    <string name="month_september">ਸਤੰਬਰ</string>
+    <string name="month_october">ਅਕਤੂਬਰ</string>
+    <string name="month_november">ਨਵੰਬਰ</string>
+    <string name="month_december">ਦਸੰਬਰ</string>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">पीछे</string>
+    <string name="home_settings">सेटिंग्स</string>
+    <string name="home_archived">संग्रहित</string>
+    <string name="home_no_trackers_title">अभी तक कोई ट्रैकर नहीं</string>
+    <string name="home_no_trackers_subtitle">नीचे अपना पहला ट्रैकर बनाएं, या बैकअप से पुनर्स्थापित करें।</string>
+    <string name="home_create_tracker">ट्रैकर बनाएं</string>
+    <string name="home_import_backup">बैकअप इम्पोर्ट करें</string>
+    <string name="home_stats">आँकड़े</string>
+    <string name="home_search">खोजें</string>
+    <string name="home_manage">प्रबंधित करें</string>
+    <string name="home_received">प्राप्त</string>
+    <string name="home_skipped">छोड़ा गया</string>
+    <string name="home_amount">राशि</string>
+
+    <string name="settings_appearance">दिखावट</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_follow_system">सिस्टम के अनुसार</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="settings_accent_color">एक्सेंट रंग</string>
+    <string name="settings_accent_desc">यह ऐप के बटन और हाइलाइट्स को रंग देता है। हर ट्रैकर का अपना कैलेंडर रंग \'प्रबंधित करें\' में अलग से चुना जाता है।</string>
+    <string name="settings_apply_color">रंग लागू करें</string>
+    <string name="settings_background_color">पृष्ठभूमि रंग</string>
+    <string name="settings_use_custom_background">कस्टम पृष्ठभूमि रंग का उपयोग करें</string>
+    <string name="settings_hex_hint">Hex, e.g. #FAF6EF</string>
+    <string name="settings_apply_background">पृष्ठभूमि लागू करें</string>
+    <string name="settings_backup">बैकअप</string>
+    <string name="settings_export_backup">बैकअप निर्यात करें</string>
+    <string name="settings_save_backup_chooser">बैकअप सहेजें</string>
+    <string name="settings_import_backup">बैकअप आयात करें</string>
+    <string name="settings_import_failed">आयात विफल रहा।</string>
+    <string name="settings_import_success">%1$d ट्रैकर आयात किए गए।</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_custom_accent_hint">कस्टम बटन रंग (#RRGGBB)</string>
+    <string name="settings_background_desc">यह स्विच केवल पृष्ठभूमि बदलता है। Recuro की डिफ़ॉल्ट हल्की या गहरी पृष्ठभूमि के लिए इसे बंद करें।</string>
+    <string name="settings_data_retention">डेटा रखने की अवधि</string>
+    <string name="settings_pick_color">रंग चुनें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="settings_restart_title">भाषा लागू करें</string>
+    <string name="settings_language_restart_message">अभी %1$s लागू करें, या ऐप के अगले रीस्टार्ट के बाद इस्तेमाल करें।</string>
+    <string name="settings_restart_now">लागू करें</string>
+    <string name="settings_later">बाद में (रीस्टार्ट)</string>
+    <string name="settings_data_retention_desc">Recuro केवल पिछले 6 महीनों का डेटा रखता है।</string>
+    <string name="settings_about">ऐप और गोपनीयता नीति के बारे में</string>
+    <string name="about_title">Recuro के बारे में</string>
+    <string name="about_version">संस्करण %1$s</string>
+    <string name="about_privacy_policy">गोपनीयता नीति</string>
+    <string name="about_privacy_unavailable">गोपनीयता नीति उपलब्ध नहीं है।</string>
+    <string name="home_payment_prompt">%2$s के ₹%1$d का भुगतान किया?</string>
+    <string name="home_mark_paid">भुगतान हो गया</string>
+
+    <string name="month_january">जनवरी</string>
+    <string name="month_february">फ़रवरी</string>
+    <string name="month_march">मार्च</string>
+    <string name="month_april">अप्रैल</string>
+    <string name="month_may">मई</string>
+    <string name="month_june">जून</string>
+    <string name="month_july">जुलाई</string>
+    <string name="month_august">अगस्त</string>
+    <string name="month_september">सितंबर</string>
+    <string name="month_october">अक्टूबर</string>
+    <string name="month_november">नवंबर</string>
+    <string name="month_december">दिसंबर</string>
+</resources>

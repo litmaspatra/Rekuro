@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">ಹಿಂದೆ</string>
+    <string name="home_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="home_archived">ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ</string>
+    <string name="home_no_trackers_title">ಇನ್ನೂ ಟ್ರ್ಯಾಕರ್‌ಗಳಿಲ್ಲ</string>
+    <string name="home_no_trackers_subtitle">ಕೆಳಗೆ ನಿಮ್ಮ ಮೊದಲ ಟ್ರ್ಯಾಕರ್ ರಚಿಸಿ, ಅಥವಾ ಬ್ಯಾಕಪ್‌ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ.</string>
+    <string name="home_create_tracker">ಟ್ರ್ಯಾಕರ್ ರಚಿಸಿ</string>
+    <string name="home_import_backup">ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ</string>
+    <string name="home_stats">ಅಂಕಿಅಂಶಗಳು</string>
+    <string name="home_search">ಹುಡುಕಾಟ</string>
+    <string name="home_manage">ನಿರ್ವಹಿಸಿ</string>
+    <string name="home_received">ಸ್ವೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="home_skipped">ಬಿಟ್ಟುಬಿಡಲಾಗಿದೆ</string>
+    <string name="home_amount">ಮೊತ್ತ</string>
+
+    <string name="settings_appearance">ನೋಟ</string>
+    <string name="settings_theme">ಥೀಮ್</string>
+    <string name="theme_follow_system">ಸಿಸ್ಟಂ ಅನುಸರಿಸಿ</string>
+    <string name="theme_light">ಲೈಟ್</string>
+    <string name="theme_dark">ಡಾರ್ಕ್</string>
+    <string name="settings_accent_color">ಉಚ್ಚಾರಣಾ ಬಣ್ಣ</string>
+    <string name="settings_accent_desc">ಇದು ಆ್ಯಪ್‌ನ ಬಟನ್‌ಗಳು ಮತ್ತು ಹೈಲೈಟ್‌ಗಳಿಗೆ ಬಣ್ಣ ನೀಡುತ್ತದೆ. ಪ್ರತಿ ಟ್ರ್ಯಾಕರ್‌ನ ಕ್ಯಾಲೆಂಡರ್ ಬಣ್ಣವನ್ನು \'ನಿರ್ವಹಿಸಿ\'ಯಲ್ಲಿ ಪ್ರತ್ಯೇಕವಾಗಿ ಆಯ್ಕೆಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="settings_apply_color">ಬಣ್ಣ ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_background_color">ಹಿನ್ನೆಲೆ ಬಣ್ಣ</string>
+    <string name="settings_use_custom_background">ಕಸ್ಟಮ್ ಹಿನ್ನೆಲೆ ಬಣ್ಣ ಬಳಸಿ</string>
+    <string name="settings_hex_hint">Hex, e.g. #FAF6EF</string>
+    <string name="settings_apply_background">ಹಿನ್ನೆಲೆ ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_backup">ಬ್ಯಾಕಪ್</string>
+    <string name="settings_export_backup">ಬ್ಯಾಕಪ್ ರಫ್ತು ಮಾಡಿ</string>
+    <string name="settings_save_backup_chooser">ಬ್ಯಾಕಪ್ ಉಳಿಸಿ</string>
+    <string name="settings_import_backup">ಬ್ಯಾಕಪ್ ಆಮದು ಮಾಡಿ</string>
+    <string name="settings_import_failed">ಆಮದು ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="settings_import_success">%1$d ಟ್ರ್ಯಾಕರ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</string>
+    <string name="settings_language">ಭಾಷೆ</string>
+    <string name="settings_custom_accent_hint">ಕಸ್ಟಮ್ ಬಟನ್ ಬಣ್ಣ (#RRGGBB)</string>
+    <string name="settings_background_desc">ಈ ಸ್ವಿಚ್ ಹಿನ್ನೆಲೆಯನ್ನು ಮಾತ್ರ ಬದಲಿಸುತ್ತದೆ. Recuroದ ಮೂಲ ಬೆಳಕು ಅಥವಾ ಗಾಢ ಹಿನ್ನೆಲೆಗೆ ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
+    <string name="settings_data_retention">ಡೇಟಾ ಉಳಿಕೆ</string>
+    <string name="settings_pick_color">ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="action_cancel">ರದ್ದುಮಾಡಿ</string>
+    <string name="settings_restart_title">ಭಾಷೆಯನ್ನು ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_language_restart_message">%1$s ಅನ್ನು ಈಗ ಅನ್ವಯಿಸಿ, ಅಥವಾ ಆ್ಯಪ್‌ನ ಮುಂದಿನ ಮರುಪ್ರಾರಂಭದ ನಂತರ ಬಳಸಿ.</string>
+    <string name="settings_restart_now">ಅನ್ವಯಿಸಿ</string>
+    <string name="settings_later">ನಂತರ (ಮರುಪ್ರಾರಂಭ)</string>
+    <string name="settings_data_retention_desc">Recuro ಕಳೆದ 6 ತಿಂಗಳ ಡೇಟಾವನ್ನು ಮಾತ್ರ ಉಳಿಸುತ್ತದೆ.</string>
+    <string name="settings_about">ಅ್ಯಪ್ ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿ ಕುರಿತು</string>
+    <string name="about_title">Recuro ಕುರಿತು</string>
+    <string name="about_version">ಆವೃತ್ತಿ %1$s</string>
+    <string name="about_privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="about_privacy_unavailable">ಗೌಪ್ಯತಾ ನೀತಿ ಲಭ್ಯವಿಲ್ಲ.</string>
+    <string name="home_payment_prompt">%2$sಗೆ ₹%1$d ಪಾವತಿಸಿದ್ದೀರಾ?</string>
+    <string name="home_mark_paid">ಪಾವತಿಸಲಾಗಿದೆ</string>
+
+    <string name="month_january">ಜನವರಿ</string>
+    <string name="month_february">ಫೆಬ್ರವರಿ</string>
+    <string name="month_march">ಮಾರ್ಚ್</string>
+    <string name="month_april">ಏಪ್ರಿಲ್</string>
+    <string name="month_may">ಮೇ</string>
+    <string name="month_june">ಜೂನ್</string>
+    <string name="month_july">ಜುಲೈ</string>
+    <string name="month_august">ಆಗಸ್ಟ್</string>
+    <string name="month_september">ಸೆಪ್ಟೆಂಬರ್</string>
+    <string name="month_october">ಅಕ್ಟೋಬರ್</string>
+    <string name="month_november">ನವೆಂಬರ್</string>
+    <string name="month_december">ಡಿಸೆಂಬರ್</string>
+</resources>

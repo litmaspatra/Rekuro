@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.Recuro" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/warm_background</item>
+        <item name="android:statusBarColor">@color/warm_background</item>
+    </style>
+</resources>

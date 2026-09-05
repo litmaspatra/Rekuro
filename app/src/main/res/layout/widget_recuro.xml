@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/widget_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#FAF6EF"
+        android:padding="8dp">
+
+        <TextView
+            android:id="@+id/widget_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#2B271E"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/widget_date"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textColor="#2B271E"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:paddingTop="2dp"
+            android:paddingBottom="4dp" />
+
+        <LinearLayout
+            android:id="@+id/row1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:id="@+id/row1_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#2B271E"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/row1_check"
+                android:layout_width="52dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/widget_pill_bg"
+                android:gravity="center"
+                android:paddingHorizontal="4dp"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/row1_skip"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/widget_pill_bg"
+                android:paddingHorizontal="4dp"
+                android:gravity="center"
+                android:text="Skip"
+                android:textColor="#8A8272"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/row1_skip_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#5A7A5A"
+            android:textSize="11sp"
+            android:paddingStart="4dp"
+            android:paddingBottom="2dp"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/row2"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:id="@+id/row2_label"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#2B271E"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/row2_check"
+                android:layout_width="52dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/widget_pill_bg"
+                android:gravity="center"
+                android:paddingHorizontal="4dp"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/row2_skip"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/widget_pill_bg"
+                android:paddingHorizontal="4dp"
+                android:gravity="center"
+                android:text="Skip"
+                android:textColor="#8A8272"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/row2_skip_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#5A7A5A"
+            android:textSize="11sp"
+            android:paddingStart="4dp"
+            android:paddingBottom="2dp"
+            android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/row3"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="4dp">
+
+            <TextView
+                android:id="@+id/row3_label"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="#2B271E"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/row3_check"
+                android:layout_width="52dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/widget_pill_bg"
+                android:gravity="center"
+                android:paddingHorizontal="4dp"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/row3_skip"
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/widget_pill_bg"
+                android:paddingHorizontal="4dp"
+                android:gravity="center"
+                android:text="Skip"
+                android:textColor="#8A8272"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/row3_skip_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#5A7A5A"
+            android:textSize="11sp"
+            android:paddingStart="4dp"
+            android:paddingBottom="2dp"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/widget_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#8A8272"
+            android:textSize="12sp"
+            android:paddingTop="4dp" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_not_configured"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:text="Not set up -- remove and re-add this widget"
+        android:textColor="#7A3D26"
+        android:textSize="15sp"
+        android:background="#F3DBCF"
+        android:padding="14dp"
+        android:visibility="gone" />
+
+</FrameLayout>

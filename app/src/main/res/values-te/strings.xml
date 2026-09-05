@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_back">వెనుకకు</string>
+    <string name="home_settings">సెట్టింగ్‌లు</string>
+    <string name="home_archived">ఆర్కైవ్ చేయబడింది</string>
+    <string name="home_no_trackers_title">ఇంకా ట్రాకర్‌లు లేవు</string>
+    <string name="home_no_trackers_subtitle">క్రింద మీ మొదటి ట్రాకర్‌ను సృష్టించండి, లేదా బ్యాకప్ నుండి పునరుద్ధరించండి.</string>
+    <string name="home_create_tracker">ట్రాకర్ సృష్టించండి</string>
+    <string name="home_import_backup">బ్యాకప్‌ను దిగుమతి చేయండి</string>
+    <string name="home_stats">గణాంకాలు</string>
+    <string name="home_search">శోధన</string>
+    <string name="home_manage">నిర్వహించండి</string>
+    <string name="home_received">స్వీకరించబడింది</string>
+    <string name="home_skipped">దాటవేయబడింది</string>
+    <string name="home_amount">మొత్తం</string>
+
+    <string name="settings_appearance">రూపం</string>
+    <string name="settings_theme">థీమ్</string>
+    <string name="theme_follow_system">సిస్టమ్‌ను అనుసరించండి</string>
+    <string name="theme_light">లైట్</string>
+    <string name="theme_dark">డార్క్</string>
+    <string name="settings_accent_color">యాక్సెంట్ రంగు</string>
+    <string name="settings_accent_desc">ఇది యాప్ బటన్‌లు మరియు హైలైట్‌లకు రంగు వేస్తుంది. ప్రతి ట్రాకర్ యొక్క క్యాలెండర్ రంగు \'నిర్వహించండి\'లో వేరుగా ఎంచుకోబడుతుంది.</string>
+    <string name="settings_apply_color">రంగును వర్తింపజేయండి</string>
+    <string name="settings_background_color">బ్యాక్‌గ్రౌండ్ రంగు</string>
+    <string name="settings_use_custom_background">అనుకూల బ్యాక్‌గ్రౌండ్ రంగును ఉపయోగించండి</string>
+    <string name="settings_hex_hint">Hex, e.g. #FAF6EF</string>
+    <string name="settings_apply_background">బ్యాక్‌గ్రౌండ్ వర్తింపజేయండి</string>
+    <string name="settings_backup">బ్యాకప్</string>
+    <string name="settings_export_backup">బ్యాకప్‌ను ఎగుమతి చేయండి</string>
+    <string name="settings_save_backup_chooser">బ్యాకప్‌ను సేవ్ చేయండి</string>
+    <string name="settings_import_backup">బ్యాకప్‌ను దిగుమతి చేయండి</string>
+    <string name="settings_import_failed">దిగుమతి విఫలమైంది.</string>
+    <string name="settings_import_success">%1$d ట్రాకర్‌లు దిగుమతి చేయబడ్డాయి.</string>
+    <string name="settings_language">భాష</string>
+    <string name="settings_custom_accent_hint">కస్టమ్ బటన్ రంగు (#RRGGBB)</string>
+    <string name="settings_background_desc">ఈ స్విచ్ నేపథ్యాన్ని మాత్రమే మారుస్తుంది. Recuro డిఫాల్ట్ లైట్ లేదా డార్క్ నేపథ్యానికి దీన్ని ఆఫ్ చేయండి.</string>
+    <string name="settings_data_retention">డేటా నిల్వ కాలం</string>
+    <string name="settings_pick_color">రంగును ఎంచుకోండి</string>
+    <string name="action_cancel">రద్దు చేయి</string>
+    <string name="settings_restart_title">భాషను వర్తింపజేయండి</string>
+    <string name="settings_language_restart_message">%1$sని ఇప్పుడు వర్తింపజేయండి, లేదా యాప్ తదుపరి పునఃప్రారంభం తర్వాత ఉపయోగించండి.</string>
+    <string name="settings_restart_now">వర్తింపజేయండి</string>
+    <string name="settings_later">తర్వాత (పునఃప్రారంభం)</string>
+    <string name="settings_data_retention_desc">Recuro గత 6 నెలల డేటాను మాత్రమే ఉంచుతుంది.</string>
+    <string name="settings_about">యాప్ మరియు గోప్యతా విధానం గురించి</string>
+    <string name="about_title">Recuro గురించి</string>
+    <string name="about_version">వెర్షన్ %1$s</string>
+    <string name="about_privacy_policy">గోప్యతా విధానం</string>
+    <string name="about_privacy_unavailable">గోప్యతా విధానం అందుబాటులో లేదు.</string>
+    <string name="home_payment_prompt">%2$s కోసం ₹%1$d చెల్లించారా?</string>
+    <string name="home_mark_paid">చెల్లించబడింది</string>
+
+    <string name="month_january">జనవరి</string>
+    <string name="month_february">ఫిబ్రవరి</string>
+    <string name="month_march">మార్చి</string>
+    <string name="month_april">ఏప్రిల్</string>
+    <string name="month_may">మే</string>
+    <string name="month_june">జూన్</string>
+    <string name="month_july">జులై</string>
+    <string name="month_august">ఆగస్టు</string>
+    <string name="month_september">సెప్టెంబర్</string>
+    <string name="month_october">అక్టోబర్</string>
+    <string name="month_november">నవంబర్</string>
+    <string name="month_december">డిసెంబర్</string>
+</resources>
