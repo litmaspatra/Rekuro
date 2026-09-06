@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d டிராக்கர்கள் இறக்குமதி செய்யப்பட்டன.</string>
     <string name="settings_language">மொழி</string>
     <string name="settings_custom_accent_hint">தனிப்பயன் பொத்தான் நிறம் (#RRGGBB)</string>
-    <string name="settings_background_desc">இந்த சுவிட்ச் பின்னணி நிறத்தை மட்டும் மாற்றும். Recuro இயல்புநிலை வெளிர் அல்லது இருண்ட பின்னணிக்கு இதை அணைக்கவும்.</string>
+    <string name="settings_background_desc">இந்த சுவிட்ச் பின்னணி நிறத்தை மட்டும் மாற்றும். Rekuro இயல்புநிலை வெளிர் அல்லது இருண்ட பின்னணிக்கு இதை அணைக்கவும்.</string>
     <string name="settings_data_retention">தரவு சேமிப்பு காலம்</string>
     <string name="settings_pick_color">நிறத்தைத் தேர்ந்தெடுக்கவும்</string>
     <string name="action_cancel">ரத்துசெய்</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">%1$s மொழியை இப்போது பயன்படுத்து, அல்லது அடுத்த ஆப் மறுதொடக்கத்திற்குப் பிறகு பயன்படுத்து.</string>
     <string name="settings_restart_now">பயன்படுத்து</string>
     <string name="settings_later">பின்னர் (மறுதொடக்கம்)</string>
-    <string name="settings_data_retention_desc">Recuro கடந்த 6 மாதங்களின் தரவை மட்டுமே வைத்திருக்கும்.</string>
+    <string name="settings_data_retention_desc">Rekuro கடந்த 6 மாதங்களின் தரவை மட்டுமே வைத்திருக்கும்.</string>
     <string name="settings_about">செயலி மற்றும் தனியுரிமைக் கொள்கை பற்றி</string>
-    <string name="about_title">Recuro பற்றி</string>
+    <string name="about_title">Rekuro பற்றி</string>
     <string name="about_version">பதிப்பு %1$s</string>
     <string name="about_privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="about_privacy_unavailable">தனியுரிமைக் கொள்கை கிடைக்கவில்லை.</string>

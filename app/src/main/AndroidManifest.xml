@@ -5,11 +5,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
-        android:name=".RecuroApplication"
+        android:name=".RekuroApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.Recuro"
+        android:theme="@style/Theme.Rekuro"
         android:supportsRtl="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -17,7 +17,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Recuro">
+            android:theme="@style/Theme.Rekuro">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -27,7 +27,7 @@
         <activity
             android:name=".widget.WidgetConfigActivity"
             android:exported="true"
-            android:theme="@style/Theme.Recuro">
+            android:theme="@style/Theme.Rekuro">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
             </intent-filter>
@@ -36,21 +36,21 @@
         <activity
             android:name=".widget.WidgetReasonPickerActivity"
             android:exported="false"
-            android:theme="@style/Theme.Recuro" />
+            android:theme="@style/Theme.Rekuro" />
 
         <receiver
-            android:name=".widget.RecuroWidgetProvider"
+            android:name=".widget.RekuroWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/recuro_widget_info" />
+                android:resource="@xml/rekuro_widget_info" />
         </receiver>
         <receiver android:name=".widget.MidnightWidgetReceiver" android:exported="false">
             <intent-filter>
-                <action android:name="com.recuro.app.widget.ACTION_MIDNIGHT" />
+                <action android:name="com.rekuro.app.widget.ACTION_MIDNIGHT" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>

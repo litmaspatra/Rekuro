@@ -21,11 +21,11 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.recuro.app"
+    namespace = "com.rekuro.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.recuro.app"
+        applicationId = "com.rekuro.app"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

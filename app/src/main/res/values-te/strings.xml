@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d ట్రాకర్‌లు దిగుమతి చేయబడ్డాయి.</string>
     <string name="settings_language">భాష</string>
     <string name="settings_custom_accent_hint">కస్టమ్ బటన్ రంగు (#RRGGBB)</string>
-    <string name="settings_background_desc">ఈ స్విచ్ నేపథ్యాన్ని మాత్రమే మారుస్తుంది. Recuro డిఫాల్ట్ లైట్ లేదా డార్క్ నేపథ్యానికి దీన్ని ఆఫ్ చేయండి.</string>
+    <string name="settings_background_desc">ఈ స్విచ్ నేపథ్యాన్ని మాత్రమే మారుస్తుంది. Rekuro డిఫాల్ట్ లైట్ లేదా డార్క్ నేపథ్యానికి దీన్ని ఆఫ్ చేయండి.</string>
     <string name="settings_data_retention">డేటా నిల్వ కాలం</string>
     <string name="settings_pick_color">రంగును ఎంచుకోండి</string>
     <string name="action_cancel">రద్దు చేయి</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">%1$sని ఇప్పుడు వర్తింపజేయండి, లేదా యాప్ తదుపరి పునఃప్రారంభం తర్వాత ఉపయోగించండి.</string>
     <string name="settings_restart_now">వర్తింపజేయండి</string>
     <string name="settings_later">తర్వాత (పునఃప్రారంభం)</string>
-    <string name="settings_data_retention_desc">Recuro గత 6 నెలల డేటాను మాత్రమే ఉంచుతుంది.</string>
+    <string name="settings_data_retention_desc">Rekuro గత 6 నెలల డేటాను మాత్రమే ఉంచుతుంది.</string>
     <string name="settings_about">యాప్ మరియు గోప్యతా విధానం గురించి</string>
-    <string name="about_title">Recuro గురించి</string>
+    <string name="about_title">Rekuro గురించి</string>
     <string name="about_version">వెర్షన్ %1$s</string>
     <string name="about_privacy_policy">గోప్యతా విధానం</string>
     <string name="about_privacy_unavailable">గోప్యతా విధానం అందుబాటులో లేదు.</string>

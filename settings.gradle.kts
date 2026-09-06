@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Recuro"
+rootProject.name = "Rekuro"
 include(":app")

@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d ട്രാക്കറുകൾ ഇറക്കുമതി ചെയ്തു.</string>
     <string name="settings_language">ഭാഷ</string>
     <string name="settings_custom_accent_hint">ഇഷ്ടാനുസൃത ബട്ടൺ നിറം (#RRGGBB)</string>
-    <string name="settings_background_desc">ഈ സ്വിച്ച് പശ്ചാത്തലം മാത്രം മാറ്റുന്നു. Recuroയുടെ സ്വതവേയുള്ള ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് പശ്ചാത്തലത്തിന് ഇത് ഓഫ് ചെയ്യുക.</string>
+    <string name="settings_background_desc">ഈ സ്വിച്ച് പശ്ചാത്തലം മാത്രം മാറ്റുന്നു. Rekuroയുടെ സ്വതവേയുള്ള ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക് പശ്ചാത്തലത്തിന് ഇത് ഓഫ് ചെയ്യുക.</string>
     <string name="settings_data_retention">ഡാറ്റ സൂക്ഷിക്കൽ</string>
     <string name="settings_pick_color">നിറം തിരഞ്ഞെടുക്കുക</string>
     <string name="action_cancel">റദ്ദാക്കുക</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">%1$s ഇപ്പോൾ പ്രയോഗിക്കുക, അല്ലെങ്കിൽ ആപ്പിന്റെ അടുത്ത പുനരാരംഭത്തിന് ശേഷം ഉപയോഗിക്കുക.</string>
     <string name="settings_restart_now">പ്രയോഗിക്കുക</string>
     <string name="settings_later">പിന്നീട് (പുനരാരംഭം)</string>
-    <string name="settings_data_retention_desc">Recuro കഴിഞ്ഞ 6 മാസത്തെ ഡാറ്റ മാത്രം സൂക്ഷിക്കുന്നു.</string>
+    <string name="settings_data_retention_desc">Rekuro കഴിഞ്ഞ 6 മാസത്തെ ഡാറ്റ മാത്രം സൂക്ഷിക്കുന്നു.</string>
     <string name="settings_about">ആപ്പിനെയും സ്വകാര്യതാ നയത്തെയും കുറിച്ച്</string>
-    <string name="about_title">Recuroയെ കുറിച്ച്</string>
+    <string name="about_title">Rekuroയെ കുറിച്ച്</string>
     <string name="about_version">പതിപ്പ് %1$s</string>
     <string name="about_privacy_policy">സ്വകാര്യതാ നയം</string>
     <string name="about_privacy_unavailable">സ്വകാര്യതാ നയം ലഭ്യമല്ല.</string>

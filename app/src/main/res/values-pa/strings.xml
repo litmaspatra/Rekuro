@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d ਟਰੈਕਰ ਆਯਾਤ ਕੀਤੇ ਗਏ।</string>
     <string name="settings_language">ਭਾਸ਼ਾ</string>
     <string name="settings_custom_accent_hint">ਕਸਟਮ ਬਟਨ ਰੰਗ (#RRGGBB)</string>
-    <string name="settings_background_desc">ਇਹ ਸਵਿੱਚ ਸਿਰਫ਼ ਪਿਛੋਕੜ ਬਦਲਦਾ ਹੈ। Recuro ਦਾ ਮੂਲ ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਪਿਛੋਕੜ ਵਰਤਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</string>
+    <string name="settings_background_desc">ਇਹ ਸਵਿੱਚ ਸਿਰਫ਼ ਪਿਛੋਕੜ ਬਦਲਦਾ ਹੈ। Rekuro ਦਾ ਮੂਲ ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ ਪਿਛੋਕੜ ਵਰਤਣ ਲਈ ਇਸਨੂੰ ਬੰਦ ਕਰੋ।</string>
     <string name="settings_data_retention">ਡਾਟਾ ਸੰਭਾਲ</string>
     <string name="settings_pick_color">ਰੰਗ ਚੁਣੋ</string>
     <string name="action_cancel">ਰੱਦ ਕਰੋ</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">%1$s ਹੁਣੇ ਲਾਗੂ ਕਰੋ, ਜਾਂ ਐਪ ਦੇ ਅਗਲੇ ਰੀਸਟਾਰਟ ਤੋਂ ਬਾਅਦ ਵਰਤੋ।</string>
     <string name="settings_restart_now">ਲਾਗੂ ਕਰੋ</string>
     <string name="settings_later">ਬਾਅਦ ਵਿੱਚ (ਰੀਸਟਾਰਟ)</string>
-    <string name="settings_data_retention_desc">Recuro ਸਿਰਫ਼ ਪਿਛਲੇ 6 ਮਹੀਨਿਆਂ ਦਾ ਡਾਟਾ ਰੱਖਦਾ ਹੈ।</string>
+    <string name="settings_data_retention_desc">Rekuro ਸਿਰਫ਼ ਪਿਛਲੇ 6 ਮਹੀਨਿਆਂ ਦਾ ਡਾਟਾ ਰੱਖਦਾ ਹੈ।</string>
     <string name="settings_about">ਐਪ ਅਤੇ ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਬਾਰੇ</string>
-    <string name="about_title">Recuro ਬਾਰੇ</string>
+    <string name="about_title">Rekuro ਬਾਰੇ</string>
     <string name="about_version">ਵਰਜਨ %1$s</string>
     <string name="about_privacy_policy">ਪਰਦੇਦਾਰੀ ਨੀਤੀ</string>
     <string name="about_privacy_unavailable">ਪਰਦੇਦਾਰੀ ਨੀਤੀ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।</string>

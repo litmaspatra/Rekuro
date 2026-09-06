@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d ट्रैकर आयात किए गए।</string>
     <string name="settings_language">भाषा</string>
     <string name="settings_custom_accent_hint">कस्टम बटन रंग (#RRGGBB)</string>
-    <string name="settings_background_desc">यह स्विच केवल पृष्ठभूमि बदलता है। Recuro की डिफ़ॉल्ट हल्की या गहरी पृष्ठभूमि के लिए इसे बंद करें।</string>
+    <string name="settings_background_desc">यह स्विच केवल पृष्ठभूमि बदलता है। Rekuro की डिफ़ॉल्ट हल्की या गहरी पृष्ठभूमि के लिए इसे बंद करें।</string>
     <string name="settings_data_retention">डेटा रखने की अवधि</string>
     <string name="settings_pick_color">रंग चुनें</string>
     <string name="action_cancel">रद्द करें</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">अभी %1$s लागू करें, या ऐप के अगले रीस्टार्ट के बाद इस्तेमाल करें।</string>
     <string name="settings_restart_now">लागू करें</string>
     <string name="settings_later">बाद में (रीस्टार्ट)</string>
-    <string name="settings_data_retention_desc">Recuro केवल पिछले 6 महीनों का डेटा रखता है।</string>
+    <string name="settings_data_retention_desc">Rekuro केवल पिछले 6 महीनों का डेटा रखता है।</string>
     <string name="settings_about">ऐप और गोपनीयता नीति के बारे में</string>
-    <string name="about_title">Recuro के बारे में</string>
+    <string name="about_title">Rekuro के बारे में</string>
     <string name="about_version">संस्करण %1$s</string>
     <string name="about_privacy_policy">गोपनीयता नीति</string>
     <string name="about_privacy_unavailable">गोपनीयता नीति उपलब्ध नहीं है।</string>

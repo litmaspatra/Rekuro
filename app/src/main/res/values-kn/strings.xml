@@ -34,7 +34,7 @@
     <string name="settings_import_success">%1$d ಟ್ರ್ಯಾಕರ್‌ಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗಿದೆ.</string>
     <string name="settings_language">ಭಾಷೆ</string>
     <string name="settings_custom_accent_hint">ಕಸ್ಟಮ್ ಬಟನ್ ಬಣ್ಣ (#RRGGBB)</string>
-    <string name="settings_background_desc">ಈ ಸ್ವಿಚ್ ಹಿನ್ನೆಲೆಯನ್ನು ಮಾತ್ರ ಬದಲಿಸುತ್ತದೆ. Recuroದ ಮೂಲ ಬೆಳಕು ಅಥವಾ ಗಾಢ ಹಿನ್ನೆಲೆಗೆ ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
+    <string name="settings_background_desc">ಈ ಸ್ವಿಚ್ ಹಿನ್ನೆಲೆಯನ್ನು ಮಾತ್ರ ಬದಲಿಸುತ್ತದೆ. Rekuroದ ಮೂಲ ಬೆಳಕು ಅಥವಾ ಗಾಢ ಹಿನ್ನೆಲೆಗೆ ಇದನ್ನು ಆಫ್ ಮಾಡಿ.</string>
     <string name="settings_data_retention">ಡೇಟಾ ಉಳಿಕೆ</string>
     <string name="settings_pick_color">ಬಣ್ಣ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="action_cancel">ರದ್ದುಮಾಡಿ</string>
@@ -42,9 +42,9 @@
     <string name="settings_language_restart_message">%1$s ಅನ್ನು ಈಗ ಅನ್ವಯಿಸಿ, ಅಥವಾ ಆ್ಯಪ್‌ನ ಮುಂದಿನ ಮರುಪ್ರಾರಂಭದ ನಂತರ ಬಳಸಿ.</string>
     <string name="settings_restart_now">ಅನ್ವಯಿಸಿ</string>
     <string name="settings_later">ನಂತರ (ಮರುಪ್ರಾರಂಭ)</string>
-    <string name="settings_data_retention_desc">Recuro ಕಳೆದ 6 ತಿಂಗಳ ಡೇಟಾವನ್ನು ಮಾತ್ರ ಉಳಿಸುತ್ತದೆ.</string>
+    <string name="settings_data_retention_desc">Rekuro ಕಳೆದ 6 ತಿಂಗಳ ಡೇಟಾವನ್ನು ಮಾತ್ರ ಉಳಿಸುತ್ತದೆ.</string>
     <string name="settings_about">ಅ್ಯಪ್ ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿ ಕುರಿತು</string>
-    <string name="about_title">Recuro ಕುರಿತು</string>
+    <string name="about_title">Rekuro ಕುರಿತು</string>
     <string name="about_version">ಆವೃತ್ತಿ %1$s</string>
     <string name="about_privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="about_privacy_unavailable">ಗೌಪ್ಯತಾ ನೀತಿ ಲಭ್ಯವಿಲ್ಲ.</string>

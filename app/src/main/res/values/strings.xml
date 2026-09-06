@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Recuro</string>
+    <string name="app_name">Rekuro</string>
     <string name="widget_description">Mark today\'s deliveries received right from your home screen.</string>
 
         <string name="nav_back">Back</string>
@@ -28,7 +28,7 @@
         <string name="settings_apply_color">Apply color</string>
         <string name="settings_background_color">Background color</string>
         <string name="settings_use_custom_background">Use a custom background color</string>
-        <string name="settings_background_desc">This switch changes the page background only. Turn it off to use Recuro\'s built-in light or dark background.</string>
+        <string name="settings_background_desc">This switch changes the page background only. Turn it off to use Rekuro\'s built-in light or dark background.</string>
         <string name="settings_hex_hint">Hex, e.g. #FAF6EF</string>
         <string name="settings_apply_background">Apply background</string>
         <string name="settings_backup">Backup</string>
@@ -45,10 +45,10 @@
         <string name="settings_language_restart_message">Apply %1$s now, or use it after the next app restart.</string>
         <string name="settings_restart_now">Apply</string>
         <string name="settings_later">Later (restart)</string>
-        <string name="settings_data_retention_desc">Recuro keeps only the last 6 months of data.</string>
+        <string name="settings_data_retention_desc">Rekuro keeps only the last 6 months of data.</string>
         <string name="settings_about">About &amp; privacy policy</string>
 
-        <string name="about_title">About Recuro</string>
+        <string name="about_title">About Rekuro</string>
         <string name="about_version">Version %1$s</string>
         <string name="about_privacy_policy">Privacy Policy</string>
         <string name="about_privacy_unavailable">Privacy policy unavailable.</string>
