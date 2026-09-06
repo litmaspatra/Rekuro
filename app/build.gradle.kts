@@ -29,8 +29,8 @@ android {
         applicationId = "com.rekuro.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -39,7 +39,12 @@ android {
     signingConfigs {
         if (hasKeystoreConfig) {
             create("release") {
-                storeFile = file(keystoreProperties["storeFile"] as String)
+                val configuredStoreFile = System.getenv("REKURO_KEYSTORE_FILE")
+                    ?: (keystoreProperties["storeFile"] as String)
+                        .trim()
+                        .trim('"')
+                        .replace('\\', '/')
+                storeFile = file(configuredStoreFile)
                 storePassword = keystoreProperties["storePassword"] as String
                 keyAlias = keystoreProperties["keyAlias"] as String
                 keyPassword = keystoreProperties["keyPassword"] as String
