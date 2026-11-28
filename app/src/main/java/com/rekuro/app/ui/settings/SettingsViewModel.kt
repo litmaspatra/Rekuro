@@ -43,6 +43,7 @@ class SettingsViewModel(
     fun setMode(mode: ThemeMode) = repository.setMode(mode)
     fun setAccentColor(hex: String) = repository.setAccentColor(hex)
     fun setBackgroundColor(hex: String?) = repository.setBackgroundColor(hex)
+    fun setShowBottomAnimation(enabled: Boolean) = repository.setShowBottomAnimation(enabled)
 
     fun exportBackup(context: Context, onReady: (Intent) -> Unit) {
         viewModelScope.launch {

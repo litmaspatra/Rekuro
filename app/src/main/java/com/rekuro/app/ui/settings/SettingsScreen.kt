@@ -341,6 +341,35 @@ fun SettingsScreen(
             }
 
             // ---------------------------------------------------------
+            // BOTTOM ANIMATION
+            // ---------------------------------------------------------
+
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(top = 20.dp)
+            ) {
+                Switch(
+                    checked = settings.showBottomAnimation,
+                    onCheckedChange = { viewModel.setShowBottomAnimation(it) },
+                    colors = SwitchDefaults.colors(
+                        uncheckedThumbColor = MaterialTheme.colorScheme.onSurface,
+                        uncheckedTrackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.22f),
+                        uncheckedBorderColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    )
+                )
+                Text(
+                    text = "Bottom tracker animation",
+                    modifier = Modifier.padding(start = 8.dp)
+                )
+            }
+            Text(
+                text = "Show the small pixel character along the bottom of the home screen.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+
+            // ---------------------------------------------------------
             // BACKUP
             // ---------------------------------------------------------
 

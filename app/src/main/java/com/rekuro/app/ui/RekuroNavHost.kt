@@ -10,7 +10,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -120,8 +122,10 @@ fun RekuroNavHost(
                     }
                 }
             }
+            val settings by app.settingsRepository.settings.collectAsStateWithLifecycle()
             HomeScreen(
                 viewModel = vm,
+                showBottomAnimation = settings.showBottomAnimation,
                 onCreateTracker = { navController.navigate(Routes.CREATE_TRACKER) },
                 onImport = { importLauncher.launch(arrayOf("application/json", "*/*")) },
                 onOpenStats = { trackerId, ym -> navController.navigate(Routes.stats(trackerId, ym.year, ym.month)) },

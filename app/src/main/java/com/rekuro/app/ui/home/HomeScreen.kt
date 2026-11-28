@@ -60,6 +60,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
+    showBottomAnimation: Boolean = true,
     onCreateTracker: () -> Unit,
     onImport: () -> Unit,
     onOpenStats: (Long, YearMonth) -> Unit,
@@ -87,9 +88,13 @@ fun HomeScreen(
             }
         }
     ) { padding ->
-        Column(
+        Box(
             modifier = Modifier
                 .padding(padding)
+                .fillMaxSize()
+        ) {
+        Column(
+            modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
@@ -153,12 +158,25 @@ fun HomeScreen(
                                 paymentReminder?.let { reminder ->
                                     PaymentReminderCard(reminder, viewModel::markPaymentPaid)
                                 }
-                                Spacer(modifier = Modifier.height(80.dp))
+                                Spacer(modifier = Modifier.height(110.dp))
                             }
                         }
                     }
                 }
             }
+        }
+
+        if (showBottomAnimation && hasTrackers) {
+            selectedTracker?.let { tracker ->
+                TrackerBottomAnimation(
+                    trackerName = tracker.tracker.name,
+                    trackerIcon = tracker.tracker.icon,
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(bottom = 6.dp)
+                )
+            }
+        }
         }
     }
 
