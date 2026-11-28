@@ -6,6 +6,7 @@
     android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
     android:initialLayout="@layout/widget_loading"
     android:configure="com.rekuro.app.widget.WidgetConfigActivity"
     android:updatePeriodMillis="0"

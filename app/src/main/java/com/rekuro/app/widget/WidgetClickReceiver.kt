@@ -39,9 +39,7 @@ class WidgetClickReceiver : BroadcastReceiver() {
                     app.entryRepository.recordEntry(trackerId, occurrenceId, today, receivedStatusId, null)
                 }
 
-                val appWidgetManager = AppWidgetManager.getInstance(context)
-                val views = RekuroWidgetProvider.buildViews(context, appWidgetId)
-                appWidgetManager.updateAppWidget(appWidgetId, views)
+                WidgetRefresher.refreshAll(context)
             } finally {
                 pendingResult.finish()
             }

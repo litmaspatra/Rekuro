@@ -168,6 +168,7 @@ fun HomeScreen(
             date = selectedDate!!,
             entries = entriesForSelectedDate,
             onStatusSelected = viewModel::recordEntry,
+            onClearEntry = viewModel::clearEntry,
             onDismiss = viewModel::dismissDaySheet
         )
     }

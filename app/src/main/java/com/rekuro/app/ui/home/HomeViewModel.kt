@@ -11,16 +11,16 @@ import com.rekuro.app.data.repository.PaymentRepository
 import com.rekuro.app.data.repository.TrackerRepository
 import com.rekuro.app.domain.YearMonth
 import com.rekuro.app.widget.WidgetRefresher
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -44,7 +44,6 @@ class HomeViewModel(
     val trackers: StateFlow<List<TrackerWithDetails>?> = trackerRepository.observeActiveTrackers()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
-    /** Falls back to the first tracker whenever nothing (or a deleted tracker) is selected. */
     val selectedTracker: StateFlow<TrackerWithDetails?> =
         combine(trackers, selectedTrackerIdFlow) { list, id ->
             list?.firstOrNull { it.tracker.id == id } ?: list?.firstOrNull()
@@ -135,14 +134,18 @@ class HomeViewModel(
         }
     }
 
-    /** No Save button anywhere in the day sheet -- every tap here writes immediately. */
     fun recordEntry(occurrenceId: Long, statusId: Long, reasonId: Long?) {
         val trackerId = selectedTracker.value?.tracker?.id ?: return
         val date = selectedDateFlow.value ?: return
         viewModelScope.launch {
             entryRepository.recordEntry(trackerId, occurrenceId, date, statusId, reasonId)
-            // Keep any home screen widget showing this tracker in sync -- widgets
-            // live in a separate process and don't see this write on their own.
+            WidgetRefresher.refreshAll(appContext)
+        }
+    }
+
+    fun clearEntry(entry: Entry) {
+        viewModelScope.launch {
+            entryRepository.clearEntry(entry)
             WidgetRefresher.refreshAll(appContext)
         }
     }

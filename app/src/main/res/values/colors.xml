@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Must match LightBackground in ui/theme/Color.kt - this is only used
-         for the pre-Compose window background so launch doesn't flash white. -->
     <color name="warm_background">#FAF6EF</color>
+    <color name="widget_bg">#FAF6EF</color>
+    <color name="widget_pill_bg">#EFE7D8</color>
+    <color name="widget_text_primary">#2B271E</color>
+    <color name="widget_text_secondary">#7A7263</color>
+    <color name="widget_skip_active">#3E7C3E</color>
+    <color name="widget_skip_reason">#4E724E</color>
+    <color name="widget_not_configured_bg">#F3DBCF</color>
+    <color name="widget_not_configured_text">#7A3D26</color>
 </resources>

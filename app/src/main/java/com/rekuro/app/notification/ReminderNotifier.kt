@@ -8,6 +8,7 @@ import android.content.Intent
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.rekuro.app.MainActivity
 import com.rekuro.app.data.local.entity.Occurrence
 import com.rekuro.app.data.local.entity.TrackerWithDetails
 
@@ -36,13 +37,24 @@ object ReminderNotifier {
 
         val title = "${tracker.tracker.icon} ${tracker.tracker.name} -- ${occurrence.label}"
         val text = "Did it arrive?"
-
         val notificationId = occurrence.id.toInt()
+
+        val openAppIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(MainActivity.EXTRA_TRACKER_ID, tracker.tracker.id)
+        }
+        val contentPendingIntent = PendingIntent.getActivity(
+            context,
+            notificationId,
+            openAppIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
 
         val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(com.rekuro.app.R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(text)
+            .setContentIntent(contentPendingIntent)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
 
@@ -75,8 +87,6 @@ object ReminderNotifier {
             putExtra(NotificationActionReceiver.EXTRA_STATUS_ID, statusId)
             putExtra(NotificationActionReceiver.EXTRA_NOTIFICATION_ID, notificationId)
         }
-        // requestCode combines occurrence + status so YES and NO get distinct
-        // PendingIntents (otherwise FLAG_UPDATE_CURRENT would collapse them).
         val requestCode = (occurrenceId * 31 + statusId).toInt()
         return PendingIntent.getBroadcast(
             context, requestCode, intent,

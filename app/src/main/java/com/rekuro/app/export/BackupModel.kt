@@ -2,17 +2,9 @@ package com.rekuro.app.export
 
 import kotlinx.serialization.Serializable
 
-/**
- * The full backup format. Deliberately separate @Serializable DTOs rather
- * than annotating the Room entities directly -- keeps the backup file format
- * stable even if internal DB columns change later, and avoids DB IDs leaking
- * into the file (IDs are meaningless on re-import anyway, since they're
- * reassigned; occurrences/statuses/reasons are referenced by their position
- * in each tracker's own lists instead).
- */
 @Serializable
 data class BackupFile(
-    val formatVersion: Int = 1,
+    val formatVersion: Int = 2,
     val exportedAt: String,
     val trackers: List<BackupTracker>
 )
@@ -37,7 +29,8 @@ data class BackupTracker(
     val occurrences: List<BackupOccurrence>,
     val statuses: List<BackupStatus>,
     val reasons: List<BackupReason>,
-    val entries: List<BackupEntry>
+    val entries: List<BackupEntry>,
+    val payments: List<BackupPayment> = emptyList()
 )
 
 @Serializable
@@ -64,8 +57,6 @@ data class BackupStatus(
 @Serializable
 data class BackupReason(val text: String, val sortOrder: Int)
 
-/** occurrenceIndex/statusIndex/reasonIndex refer to positions within this
- *  same tracker's occurrences/statuses/reasons lists above, not DB IDs. */
 @Serializable
 data class BackupEntry(
     val occurrenceIndex: Int,
@@ -73,6 +64,13 @@ data class BackupEntry(
     val statusIndex: Int,
     val reasonIndex: Int?,
     val updatedAt: String
+)
+
+@Serializable
+data class BackupPayment(
+    val yearMonth: String,
+    val paid: Boolean,
+    val paidAt: String? = null
 )
 
 data class ImportResult(val success: Boolean, val trackersImported: Int, val errorMessage: String?)

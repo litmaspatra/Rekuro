@@ -77,6 +77,7 @@ fun SettingsScreen(
     onOpenAbout: () -> Unit
 ) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     var importMessage by remember {
@@ -407,6 +408,62 @@ fun SettingsScreen(
                     text = message,
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 12.dp)
+                )
+            }
+
+
+            HorizontalDivider(modifier = Modifier.padding(vertical = 24.dp))
+
+            Text(
+                text = "App updates",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Text(
+                text = "Check GitHub releases for a newer version of Rekuro.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp, bottom = 12.dp)
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton(
+                    onClick = { viewModel.checkForUpdates(context) },
+                    enabled = !updateState.isChecking && !updateState.isDownloading
+                ) {
+                    Text(if (updateState.isChecking) "Checking..." else "Check for updates")
+                }
+                if (updateState.availableUpdate != null) {
+                    Button(
+                        onClick = {
+                            viewModel.downloadAndInstallUpdate(context) { intent ->
+                                context.startActivity(intent)
+                            }
+                        },
+                        enabled = !updateState.isDownloading
+                    ) {
+                        Text(if (updateState.isDownloading) "Downloading..." else "Download & install")
+                    }
+                }
+            }
+            if (updateState.isDownloading) {
+                androidx.compose.material3.LinearProgressIndicator(
+                    progress = { updateState.downloadProgress },
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
+                )
+            }
+            updateState.statusMessage?.let { msg ->
+                Text(
+                    text = msg,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+            updateState.availableUpdate?.releaseNotes?.takeIf { it.isNotBlank() }?.let { notes ->
+                Text(
+                    text = notes,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 6.dp)
                 )
             }
 

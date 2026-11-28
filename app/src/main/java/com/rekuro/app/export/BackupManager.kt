@@ -13,8 +13,10 @@ import com.rekuro.app.data.model.PricingMode
 import com.rekuro.app.data.model.ScheduleType
 import com.rekuro.app.data.model.SkipRuleType
 import com.rekuro.app.data.repository.EntryRepository
+import com.rekuro.app.data.repository.PaymentRepository
 import com.rekuro.app.data.repository.TrackerRepository
 import com.rekuro.app.notification.ReminderScheduler
+import com.rekuro.app.widget.WidgetRefresher
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
@@ -28,12 +30,11 @@ object BackupManager {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    /** Exports every tracker (active AND archived) with its full history,
-     *  and returns a ready-to-fire share Intent. */
     suspend fun export(
         context: Context,
         trackerRepository: TrackerRepository,
-        entryRepository: EntryRepository
+        entryRepository: EntryRepository,
+        paymentRepository: PaymentRepository
     ): Intent {
         val active = trackerRepository.observeActiveTrackers().first()
         val archived = trackerRepository.observeArchivedTrackers().first()
@@ -47,6 +48,7 @@ object BackupManager {
             val reasonIndexById = reasons.mapIndexed { i, r -> r.id to i }.toMap()
 
             val allEntries = entryRepository.allEntriesForTracker(twd.tracker.id)
+            val allPayments = paymentRepository.allPaymentsForTracker(twd.tracker.id)
 
             BackupTracker(
                 name = twd.tracker.name,
@@ -76,6 +78,9 @@ object BackupManager {
                     val statusIdx = statusIndexById[e.statusId] ?: return@mapNotNull null
                     val reasonIdx = e.reasonId?.let { reasonIndexById[it] }
                     BackupEntry(occIdx, e.date.toString(), statusIdx, reasonIdx, e.updatedAt.toString())
+                },
+                payments = allPayments.map { p ->
+                    BackupPayment(p.yearMonth, p.paid, p.paidAt?.toString())
                 }
             )
         }
@@ -96,15 +101,12 @@ object BackupManager {
         }
     }
 
-    /** Imports ADDITIVELY -- every tracker in the backup is created as a new
-     *  tracker (existing data is never touched or overwritten). Safe to run
-     *  more than once; you'll just get duplicate trackers if you do, which
-     *  you can delete from Manage Tracker. */
     suspend fun import(
         context: Context,
         uri: Uri,
         trackerRepository: TrackerRepository,
-        entryRepository: EntryRepository
+        entryRepository: EntryRepository,
+        paymentRepository: PaymentRepository
     ): ImportResult {
         val jsonText = try {
             context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
@@ -152,7 +154,7 @@ object BackupManager {
             }
             val reasons = bt.reasons.map { ReasonDef(trackerId = 0, text = it.text, sortOrder = it.sortOrder) }
 
-            if (statuses.none { it.isDefault }) continue // malformed tracker in the file -- skip rather than crash
+            if (statuses.none { it.isDefault }) continue
 
             val trackerId = trackerRepository.createTracker(tracker, occurrences, statuses, reasons)
             val created = trackerRepository.observeTracker(trackerId).first() ?: continue
@@ -185,19 +187,23 @@ object BackupManager {
                     reasonId = reason?.id
                 )
             }
+
+            for (bp in bt.payments) {
+                val paidAt = bp.paidAt?.let { runCatching { Instant.parse(it) }.getOrNull() }
+                paymentRepository.restorePayment(trackerId, bp.yearMonth, bp.paid, paidAt)
+            }
+
             importedCount++
         }
 
-        return if (importedCount > 0) {
-            ImportResult(true, importedCount, null)
+        if (importedCount > 0) {
+            WidgetRefresher.refreshAll(context)
+            return ImportResult(true, importedCount, null)
         } else {
-            ImportResult(false, 0, "No trackers could be imported from that file.")
+            return ImportResult(false, 0, "No trackers could be imported from that file.")
         }
     }
 
-    /** Exported files are meant to be shared immediately, not accumulated --
-     *  clears anything older than 7 days so cache doesn't grow unbounded
-     *  over a year of repeated exports. */
     private fun cleanupOldExports(dir: File) {
         val cutoff = System.currentTimeMillis() - 7L * 24 * 60 * 60 * 1000
         dir.listFiles()?.forEach { f -> if (f.lastModified() < cutoff) f.delete() }

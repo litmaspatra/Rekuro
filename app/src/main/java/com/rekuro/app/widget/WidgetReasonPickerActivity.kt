@@ -1,6 +1,6 @@
 package com.rekuro.app.widget
 
-import android.appwidget.AppWidgetManager
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -21,16 +22,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.rekuro.app.RekuroApplication
 import com.rekuro.app.data.repository.EntryRepository
+import com.rekuro.app.settings.LocaleManager
+import com.rekuro.app.ui.home.parseColor
 import com.rekuro.app.ui.theme.RekuroTheme
 import kotlinx.coroutines.launch
 
-/**
- * Tapping "Skip" on the widget opens this instead of the full app -- a
- * minimal screen just for picking why, since a reason picker genuinely can't
- * be shown inline inside a RemoteViews widget. Picking anything (including
- * "No reason") records the entry and returns immediately.
- */
 class WidgetReasonPickerActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleManager.wrapContext(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,31 +39,34 @@ class WidgetReasonPickerActivity : ComponentActivity() {
 
         val trackerId = intent.getLongExtra(EXTRA_TRACKER_ID, -1L)
         val occurrenceId = intent.getLongExtra(EXTRA_OCCURRENCE_ID, -1L)
-        val appWidgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1)
 
         if (trackerId == -1L || occurrenceId == -1L) {
             finish()
             return
         }
 
+        val today = EntryRepository.todayInDeviceZone()
+
         setContent {
-            RekuroTheme {
+            val settings by app.settingsRepository.settings.collectAsStateWithLifecycle()
+            RekuroTheme(
+                themeMode = settings.mode,
+                accentColor = parseColor(settings.accentHex),
+                backgroundColor = settings.backgroundHex?.let { parseColor(it) }
+            ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    val tracker by app.trackerRepository.observeTracker(trackerId).collectAsStateWithLifecycle(initialValue = null)
+                    val tracker by app.trackerRepository.observeTracker(trackerId)
+                        .collectAsStateWithLifecycle(initialValue = null)
+                    val todayEntries by app.entryRepository.observeEntriesForTrackerOnDate(trackerId, today)
+                        .collectAsStateWithLifecycle(initialValue = emptyList())
                     val current = tracker
+                    val existingEntry = todayEntries.firstOrNull { it.occurrenceId == occurrenceId }
 
                     Scaffold { padding ->
                         Column(modifier = Modifier.padding(padding).padding(20.dp)) {
                             if (current == null) return@Column
 
                             val occurrence = current.occurrences.firstOrNull { it.id == occurrenceId }
-                            // Prefer a status actually named "Skipped" (the
-                            // user's own choice) over the tracker's generic
-                            // default status (e.g. "Vendor Missed" for Tiffin,
-                            // which means something different -- the vendor's
-                            // fault, not the user's). Falls back to the
-                            // default for tracker types with no such status
-                            // (Milk, Maid, generic templates).
                             val skipStatus = current.statuses.firstOrNull { it.name.equals("Skipped", ignoreCase = true) }
                                 ?: current.defaultStatus
 
@@ -83,14 +87,11 @@ class WidgetReasonPickerActivity : ComponentActivity() {
                                     app.entryRepository.recordEntry(
                                         trackerId = trackerId,
                                         occurrenceId = occurrenceId,
-                                        date = EntryRepository.todayInDeviceZone(),
+                                        date = today,
                                         statusId = skipStatus.id,
                                         reasonId = reasonId
                                     )
-                                    if (appWidgetId != -1) {
-                                        val views = RekuroWidgetProvider.buildViews(this@WidgetReasonPickerActivity, appWidgetId)
-                                        AppWidgetManager.getInstance(this@WidgetReasonPickerActivity).updateAppWidget(appWidgetId, views)
-                                    }
+                                    WidgetRefresher.refreshAll(this@WidgetReasonPickerActivity)
                                     finish()
                                 }
                             }
@@ -108,6 +109,24 @@ class WidgetReasonPickerActivity : ComponentActivity() {
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clickable { recordAndClose(reason.id) }
+                                        .padding(vertical = 14.dp)
+                                )
+                            }
+
+                            if (existingEntry != null) {
+                                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                                Text(
+                                    "Clear today's status",
+                                    color = MaterialTheme.colorScheme.error,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable {
+                                            lifecycleScope.launch {
+                                                app.entryRepository.clearEntry(existingEntry)
+                                                WidgetRefresher.refreshAll(this@WidgetReasonPickerActivity)
+                                                finish()
+                                            }
+                                        }
                                         .padding(vertical = 14.dp)
                                 )
                             }

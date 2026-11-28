@@ -16,11 +16,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
@@ -32,19 +34,13 @@ import com.rekuro.app.data.local.entity.StatusDef
 import com.rekuro.app.data.local.entity.TrackerWithDetails
 import kotlinx.datetime.LocalDate
 
-/**
- * The core "tap a day, mark it, done" interaction from the PRD -- every status
- * tap calls onStatusSelected immediately (no Save button anywhere here). When a
- * status requires a reason, the reason chooser expands inline and the entry is
- * only written once a reason is picked (so we never save a "requires reason"
- * status with a null reason).
- */
 @Composable
 fun DayBottomSheet(
     tracker: TrackerWithDetails,
     date: LocalDate,
     entries: List<Entry>,
     onStatusSelected: (occurrenceId: Long, statusId: Long, reasonId: Long?) -> Unit,
+    onClearEntry: (Entry) -> Unit,
     onDismiss: () -> Unit
 ) {
     val entryByOccurrence = entries.associateBy { it.occurrenceId }
@@ -76,7 +72,8 @@ fun DayBottomSheet(
                     currentEntry = entryByOccurrence[occurrence.id],
                     onStatusSelected = { statusId, reasonId ->
                         onStatusSelected(occurrence.id, statusId, reasonId)
-                    }
+                    },
+                    onClearEntry = onClearEntry
                 )
             }
 
@@ -91,31 +88,41 @@ private fun OccurrenceRow(
     statuses: List<StatusDef>,
     reasons: List<ReasonDef>,
     currentEntry: Entry?,
-    onStatusSelected: (statusId: Long, reasonId: Long?) -> Unit
+    onStatusSelected: (statusId: Long, reasonId: Long?) -> Unit,
+    onClearEntry: (Entry) -> Unit
 ) {
     var pendingStatusRequiringReason by remember(occurrence.id, currentEntry?.id) {
         mutableStateOf<StatusDef?>(null)
     }
 
     Column {
-        Text(
-            occurrence.label,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                occurrence.label,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold
+            )
+            if (currentEntry != null) {
+                TextButton(onClick = {
+                    pendingStatusRequiringReason = null
+                    onClearEntry(currentEntry)
+                }) {
+                    Text("Clear", style = MaterialTheme.typography.labelMedium)
+                }
+            }
+        }
 
         Row(
-            modifier = Modifier.padding(top = 8.dp),
+            modifier = Modifier.padding(top = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             statuses.forEach { status ->
                 val isSelected = currentEntry?.statusId == status.id
 
-                // Checkbox bounce (PRD section 14) -- a quick, high-stiffness
-                // spring rather than a fixed tween, since a "bounce" implies a
-                // slight overshoot; settles fast enough to stay in the spirit
-                // of the PRD's 200ms cap even though springs don't have a
-                // literal fixed duration.
                 val scale by androidx.compose.animation.core.animateFloatAsState(
                     targetValue = if (isSelected) 1.08f else 1f,
                     animationSpec = androidx.compose.animation.core.spring(
@@ -129,7 +136,10 @@ private fun OccurrenceRow(
                     modifier = Modifier.scale(scale),
                     selected = isSelected,
                     onClick = {
-                        if (status.requiresReason) {
+                        if (isSelected && currentEntry != null) {
+                            pendingStatusRequiringReason = null
+                            onClearEntry(currentEntry)
+                        } else if (status.requiresReason) {
                             pendingStatusRequiringReason = status
                         } else {
                             pendingStatusRequiringReason = null
@@ -144,8 +154,6 @@ private fun OccurrenceRow(
             }
         }
 
-        // Reason exists already on the current entry -- show it as a small label
-        // so the user can see WHY without having to reopen the reason picker.
         val existingReasonText = currentEntry?.reasonId
             ?.let { id -> reasons.firstOrNull { it.id == id }?.text }
         if (existingReasonText != null && pendingStatusRequiringReason == null) {

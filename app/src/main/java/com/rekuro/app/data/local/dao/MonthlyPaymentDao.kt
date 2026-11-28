@@ -18,6 +18,9 @@ interface MonthlyPaymentDao {
     @Query("SELECT * FROM monthly_payments WHERE trackerId = :trackerId AND yearMonth = :yearMonth LIMIT 1")
     fun observeForMonth(trackerId: Long, yearMonth: String): Flow<MonthlyPayment?>
 
+    @Query("SELECT * FROM monthly_payments WHERE trackerId = :trackerId")
+    suspend fun getAllForTracker(trackerId: Long): List<MonthlyPayment>
+
     @Query("DELETE FROM monthly_payments WHERE yearMonth < :cutoffMonth")
     suspend fun deleteBefore(cutoffMonth: String)
 }

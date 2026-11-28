@@ -5,6 +5,7 @@ import com.rekuro.app.data.local.entity.MonthlyPayment
 import com.rekuro.app.domain.YearMonth
 import kotlinx.coroutines.flow.Flow
 import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 
 class PaymentRepository(private val dao: MonthlyPaymentDao) {
@@ -17,6 +18,9 @@ class PaymentRepository(private val dao: MonthlyPaymentDao) {
     fun observePaid(trackerId: Long, ym: YearMonth): Flow<MonthlyPayment?> =
         dao.observeForMonth(trackerId, key(ym))
 
+    suspend fun allPaymentsForTracker(trackerId: Long): List<MonthlyPayment> =
+        dao.getAllForTracker(trackerId)
+
     suspend fun setPaid(trackerId: Long, ym: YearMonth, paid: Boolean) {
         dao.upsert(
             MonthlyPayment(
@@ -24,6 +28,17 @@ class PaymentRepository(private val dao: MonthlyPaymentDao) {
                 yearMonth = key(ym),
                 paid = paid,
                 paidAt = if (paid) Clock.System.now() else null
+            )
+        )
+    }
+
+    suspend fun restorePayment(trackerId: Long, yearMonth: String, paid: Boolean, paidAt: Instant?) {
+        dao.upsert(
+            MonthlyPayment(
+                trackerId = trackerId,
+                yearMonth = yearMonth,
+                paid = paid,
+                paidAt = paidAt
             )
         )
     }

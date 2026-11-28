@@ -1,7 +1,16 @@
 package com.rekuro.app.ui
+
+import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -9,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.rekuro.app.RekuroApplication
+import com.rekuro.app.domain.YearMonth
 import com.rekuro.app.export.BackupManager
 import com.rekuro.app.ui.create.TrackerCreationScreen
 import com.rekuro.app.ui.create.TrackerCreationViewModel
@@ -20,21 +30,16 @@ import com.rekuro.app.ui.manage.ManageTrackerScreen
 import com.rekuro.app.ui.manage.ManageTrackerViewModel
 import com.rekuro.app.ui.search.SearchScreen
 import com.rekuro.app.ui.search.SearchViewModel
+import com.rekuro.app.ui.settings.AboutScreen
 import com.rekuro.app.ui.settings.SettingsScreen
 import com.rekuro.app.ui.settings.SettingsViewModel
-import com.rekuro.app.ui.settings.AboutScreen
 import com.rekuro.app.ui.stats.StatisticsScreen
 import com.rekuro.app.ui.stats.StatisticsViewModel
-import com.rekuro.app.domain.YearMonth
-import kotlinx.coroutines.CoroutineScope
+import com.rekuro.app.ui.theme.RekuroMotion
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.animation.core.tween
-import com.rekuro.app.ui.theme.RekuroMotion
+import kotlinx.coroutines.withContext
+
 private object Routes {
     const val HOME = "home"
     const val CREATE_TRACKER = "create_tracker"
@@ -51,7 +56,11 @@ private object Routes {
 }
 
 @Composable
-fun RekuroNavHost(app: RekuroApplication) {
+fun RekuroNavHost(
+    app: RekuroApplication,
+    deepLinkTrackerId: Long? = null,
+    onDeepLinkConsumed: () -> Unit = {}
+) {
     val navController = rememberNavController()
 
     NavHost(
@@ -85,11 +94,29 @@ fun RekuroNavHost(app: RekuroApplication) {
                     )
                 }
             )
+            LaunchedEffect(deepLinkTrackerId) {
+                if (deepLinkTrackerId != null) {
+                    vm.selectTracker(deepLinkTrackerId)
+                    onDeepLinkConsumed()
+                }
+            }
             val context = androidx.compose.ui.platform.LocalContext.current
+            val scope = rememberCoroutineScope()
             val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                 if (uri != null) {
-                    CoroutineScope(Dispatchers.IO).launch {
-                        BackupManager.import(context, uri, app.trackerRepository, app.entryRepository)
+                    scope.launch {
+                        val result = withContext(Dispatchers.IO) {
+                            BackupManager.import(
+                                context, uri,
+                                app.trackerRepository, app.entryRepository, app.paymentRepository
+                            )
+                        }
+                        val msg = if (result.success) {
+                            "Imported ${result.trackersImported} tracker(s)."
+                        } else {
+                            result.errorMessage ?: "Import failed."
+                        }
+                        Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -158,7 +185,9 @@ fun RekuroNavHost(app: RekuroApplication) {
         ) { entry ->
             val trackerId = entry.arguments?.getLong("trackerId") ?: return@composable
             val vm: ManageTrackerViewModel = viewModel(
-                factory = SimpleViewModelFactory { ManageTrackerViewModel(app.trackerRepository, trackerId) }
+                factory = SimpleViewModelFactory {
+                    ManageTrackerViewModel(app.trackerRepository, trackerId, app.applicationContext)
+                }
             )
             ManageTrackerScreen(
                 viewModel = vm,
@@ -172,14 +201,21 @@ fun RekuroNavHost(app: RekuroApplication) {
         }
         composable(Routes.ARCHIVED) {
             val vm: ArchivedTrackersViewModel = viewModel(
-                factory = SimpleViewModelFactory { ArchivedTrackersViewModel(app.trackerRepository) }
+                factory = SimpleViewModelFactory {
+                    ArchivedTrackersViewModel(app.trackerRepository, app.applicationContext)
+                }
             )
             ArchivedTrackersScreen(viewModel = vm, onBack = { navController.popBackStack() })
         }
         composable(Routes.SETTINGS) {
             val vm: SettingsViewModel = viewModel(
                 factory = SimpleViewModelFactory {
-                    SettingsViewModel(app.settingsRepository, app.trackerRepository, app.entryRepository)
+                    SettingsViewModel(
+                        app.settingsRepository,
+                        app.trackerRepository,
+                        app.entryRepository,
+                        app.paymentRepository
+                    )
                 }
             )
             SettingsScreen(

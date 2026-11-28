@@ -7,16 +7,20 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
+import com.rekuro.app.MainActivity
 import com.rekuro.app.R
 import com.rekuro.app.RekuroApplication
 import com.rekuro.app.data.repository.EntryRepository
 import com.rekuro.app.domain.DateUtils
 import com.rekuro.app.domain.PricingEngine
+import com.rekuro.app.domain.ScheduleEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 class RekuroWidgetProvider : AppWidgetProvider() {
 
@@ -29,7 +33,6 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                         val views = buildViews(context, appWidgetId)
                         appWidgetManager.updateAppWidget(appWidgetId, views)
                     } catch (e: Exception) {
-                        // DB not ready yet (e.g., direct boot) -- show blank rather than crash
                         val fallback = RemoteViews(context.packageName, R.layout.widget_loading)
                         appWidgetManager.updateAppWidget(appWidgetId, fallback)
                     }
@@ -40,26 +43,28 @@ class RekuroWidgetProvider : AppWidgetProvider() {
         }
     }
 
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        for (appWidgetId in appWidgetIds) {
+            WidgetPrefs.removeTrackerId(context, appWidgetId)
+        }
+    }
+
     companion object {
         private const val MAX_ROWS = 3
 
-        /** Builds the full RemoteViews for one widget instance -- called from
-         *  onUpdate, and also directly after configuration or a checkbox tap,
-         *  so every code path that changes what the widget should show goes
-         *  through this single function. */
         suspend fun buildViews(context: Context, appWidgetId: Int): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget_rekuro)
             val app = context.applicationContext as RekuroApplication
             val trackerId = WidgetPrefs.getTrackerId(context, appWidgetId)
 
             if (trackerId == null) {
-                showNotConfigured(views)
+                showNotConfigured(context, views, appWidgetId)
                 return views
             }
 
             val tracker = app.trackerRepository.observeTracker(trackerId).first()
-            if (tracker == null) {
-                showNotConfigured(views)
+            if (tracker == null || tracker.tracker.archived) {
+                showNotConfigured(context, views, appWidgetId)
                 return views
             }
 
@@ -68,6 +73,8 @@ class RekuroWidgetProvider : AppWidgetProvider() {
 
             val today = EntryRepository.todayInDeviceZone()
             val entries = app.entryRepository.observeEntriesForTrackerOnDate(trackerId, today).first()
+            val holidays = app.database.holidayDao().observeAll().first()
+            val isScheduledToday = ScheduleEngine.isScheduled(tracker.tracker, today, holidays)
             val entryByOccurrence = entries.associateBy { it.occurrenceId }
             val statusById = tracker.statuses.associateBy { it.id }
             val receivedStatus = tracker.statuses.firstOrNull { it.counts }
@@ -78,6 +85,18 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                 R.id.widget_date,
                 "${today.dayOfMonth} ${DateUtils.MONTH_NAMES[today.monthNumber - 1]}"
             )
+
+            val openAppIntent = buildOpenAppPendingIntent(
+                context = context,
+                trackerId = tracker.tracker.id,
+                requestCode = appWidgetId * 16 + 15
+            )
+            views.setOnClickPendingIntent(R.id.widget_header, openAppIntent)
+            views.setOnClickPendingIntent(R.id.widget_date, openAppIntent)
+            views.setOnClickPendingIntent(R.id.widget_footer, openAppIntent)
+
+            val skipActiveColor = ContextCompat.getColor(context, R.color.widget_skip_active)
+            val skipIdleColor = ContextCompat.getColor(context, R.color.widget_text_secondary)
 
             data class RowIds(val rowId: Int, val labelId: Int, val checkId: Int, val skipId: Int, val skipLabelId: Int)
             val rowIds = listOf(
@@ -91,6 +110,7 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                 val occurrence = occurrences.getOrNull(index)
                 if (occurrence == null) {
                     views.setViewVisibility(ids.rowId, View.GONE)
+                    views.setViewVisibility(ids.skipLabelId, View.GONE)
                     return@forEachIndexed
                 }
                 views.setViewVisibility(ids.rowId, View.VISIBLE)
@@ -99,16 +119,11 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                 val currentEntry = entryByOccurrence[occurrence.id]
                 val isReceived = currentEntry != null && currentEntry.statusId == receivedStatus?.id
                 val isSkipped = currentEntry != null && !isReceived
-                views.setTextViewText(ids.checkId, if (isReceived) "\u2611" else "\u2610") // ☑ / ☐
+                views.setTextViewText(ids.checkId, if (isReceived) "☑" else "☐")
 
-                // Skip button: green text when skipped, grey when not
-                views.setTextColor(ids.skipId,
-                    if (isSkipped) android.graphics.Color.parseColor("#4A8A4A")
-                    else android.graphics.Color.parseColor("#8A8272")
-                )
+                views.setTextColor(ids.skipId, if (isSkipped) skipActiveColor else skipIdleColor)
                 views.setTextViewText(ids.skipId, if (isSkipped) "✓ Skip" else "Skip")
 
-                // Show skip reason below the row
                 val skipReason = currentEntry?.reasonId?.let { reasonById[it]?.text }
                 if (isSkipped && skipReason != null) {
                     views.setViewVisibility(ids.skipLabelId, View.VISIBLE)
@@ -119,13 +134,14 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                 } else {
                     views.setViewVisibility(ids.skipLabelId, View.GONE)
                 }
+
                 val pendingIntent = buildTogglePendingIntent(
                     context = context,
                     trackerId = tracker.tracker.id,
                     occurrenceId = occurrence.id,
                     receivedStatusId = receivedStatus?.id ?: -1L,
                     appWidgetId = appWidgetId,
-                    requestCode = appWidgetId * 10 + index
+                    requestCode = appWidgetId * 16 + index
                 )
                 views.setOnClickPendingIntent(ids.checkId, pendingIntent)
                 views.setOnClickPendingIntent(ids.labelId, pendingIntent)
@@ -135,7 +151,7 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                     trackerId = tracker.tracker.id,
                     occurrenceId = occurrence.id,
                     appWidgetId = appWidgetId,
-                    requestCode = appWidgetId * 100 + index
+                    requestCode = appWidgetId * 16 + 8 + index
                 )
                 views.setOnClickPendingIntent(ids.skipId, skipPendingIntent)
             }
@@ -149,14 +165,43 @@ class RekuroWidgetProvider : AppWidgetProvider() {
                 if (status.counts) receivedCount++
                 amount += PricingEngine.amountForEntry(tracker.tracker, occurrence, status, occurrenceCount)
             }
-            views.setTextViewText(R.id.widget_footer, "$receivedCount received -- \u20B9${amount.toInt()}")
+
+            val footerText = if (!isScheduledToday && entries.isEmpty()) {
+                "Off schedule today"
+            } else {
+                "$receivedCount received · ₹${amount.roundToInt()}"
+            }
+            views.setTextViewText(R.id.widget_footer, footerText)
 
             return views
         }
 
-        private fun showNotConfigured(views: RemoteViews) {
+        private fun showNotConfigured(context: Context, views: RemoteViews, appWidgetId: Int) {
             views.setViewVisibility(R.id.widget_not_configured, View.VISIBLE)
             views.setViewVisibility(R.id.widget_content, View.GONE)
+            val openAppIntent = buildOpenAppPendingIntent(
+                context = context,
+                trackerId = -1L,
+                requestCode = appWidgetId * 16 + 15
+            )
+            views.setOnClickPendingIntent(R.id.widget_not_configured, openAppIntent)
+        }
+
+        private fun buildOpenAppPendingIntent(
+            context: Context,
+            trackerId: Long,
+            requestCode: Int
+        ): PendingIntent {
+            val intent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                if (trackerId != -1L) {
+                    putExtra(MainActivity.EXTRA_TRACKER_ID, trackerId)
+                }
+            }
+            return PendingIntent.getActivity(
+                context, requestCode, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
         }
 
         private fun buildTogglePendingIntent(

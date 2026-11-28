@@ -1,7 +1,7 @@
 package com.rekuro.app.widget
 
-import android.app.Activity
 import android.appwidget.AppWidgetManager
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.rekuro.app.RekuroApplication
+import com.rekuro.app.settings.LocaleManager
+import com.rekuro.app.ui.home.parseColor
 import com.rekuro.app.ui.theme.RekuroTheme
 import kotlinx.coroutines.launch
 
@@ -29,12 +31,12 @@ class WidgetConfigActivity : ComponentActivity() {
 
     private var appWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleManager.wrapContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Standard widget-configuration convention: assume cancelled unless we
-        // explicitly finish with RESULT_OK below, so backing out (or the process
-        // dying) never leaves a half-configured widget behind.
         setResult(RESULT_CANCELED)
 
         appWidgetId = intent?.extras?.getInt(
@@ -50,7 +52,12 @@ class WidgetConfigActivity : ComponentActivity() {
         val app = application as RekuroApplication
 
         setContent {
-            RekuroTheme {
+            val settings by app.settingsRepository.settings.collectAsStateWithLifecycle()
+            RekuroTheme(
+                themeMode = settings.mode,
+                accentColor = parseColor(settings.accentHex),
+                backgroundColor = settings.backgroundHex?.let { parseColor(it) }
+            ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     val trackers by app.trackerRepository.observeActiveTrackers()
                         .collectAsStateWithLifecycle(initialValue = emptyList())
@@ -89,11 +96,9 @@ class WidgetConfigActivity : ComponentActivity() {
 
     private fun onTrackerChosen(trackerId: Long) {
         WidgetPrefs.setTrackerId(this, appWidgetId, trackerId)
-
         lifecycleScope.launch {
             val views = RekuroWidgetProvider.buildViews(this@WidgetConfigActivity, appWidgetId)
             AppWidgetManager.getInstance(this@WidgetConfigActivity).updateAppWidget(appWidgetId, views)
-
             val resultValue = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
             setResult(RESULT_OK, resultValue)
             finish()
